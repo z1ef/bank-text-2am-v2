@@ -1,3 +1,10 @@
+"""Bank Text one-liner entry.
+
+Program/v1 file channel: the grader runs this entrypoint with stdin
+closed and stdout ignored, then reads /output/entry.txt. This module
+therefore writes the fixed entry text to that file and nothing else.
+"""
+
 import os
 
 # The bank froze the card but let exactly one charge through, and the
@@ -10,10 +17,15 @@ ENTRY = (
 )
 
 
+def write_entry(path="/output/entry.txt"):
+    """Write the one-liner to the entry file with a fixed newline style."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY)
+
+
 def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+    write_entry()
 
 
 if __name__ == "__main__":
